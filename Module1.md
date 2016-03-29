@@ -172,9 +172,9 @@ public class ClaseExterna
 A continuación y ya para finalizar, pondré una pequeña tabla que resume el funcionamiento de los modificadores de acceso en Java.	
 
 
-|Scope/Lugar|Mismo paquete|Subclase|Otro paquete|
+|Scope/Lugar|Misma clase|Mismo Paquete|Subclase|Otro paquete|
 |---|---|---|---|---|
-|private| Si  |No   |No   |No   |
-|default| Si  |Si   |No   |No   |
-|protected|Si |Si |Si/No  |No   |
-|public   |Si   |Si   |Si   |Si   |
+|private| Si  |No   |No   |No   |No|
+|default| Si  |Si   |No   |No   |Si|
+|protected|Si |Si |Si/No  |No   |Si|
+|public   |Si   |Si   |Si   |Si   |Si|
