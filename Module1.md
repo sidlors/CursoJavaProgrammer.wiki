@@ -4,10 +4,6 @@
 
 Los modificadores de acceso nos introducen al concepto de encapsulamiento. El encapsulamiento busca de alguna forma controlar el acceso a los datos que conforman un objeto o instancia, de este modo podríamos decir que una clase y por ende sus objetos que hacen uso de modificadores de acceso (especialmente privados) son objetos encapsulados.
 
-
- 
-Los modificadores de acceso permiten dar un nivel de seguridad mayor a nuestras aplicaciones restringiendo el acceso a diferentes atributos, métodos, constructores asegurándonos que el usuario deba seguir una "ruta" especificada por nosotros para acceder a la información.
-
 Es muy posible que nuestras aplicaciones vayan a ser usadas por otros programadores o usuarios con cierto nivel de experiencia; haciendo uso de los modificadores de acceso podremos asegurarnos de que un valor no será modificado incorrectamente por parte de otro programador o usuario. Generalmente el acceso a los atributos se consigue por medio de los métodos get y set, pues es estrictamente necesario que los atributos de una clase sean privados.
 
 :notebook: *Toma Nota*
@@ -182,3 +178,183 @@ A continuación y ya para finalizar, pondré una pequeña tabla que resume el fu
 |protected|Si |Si   |Si/No|No |Si|
 |public   |Si |Si   |Si   |Si |Si|
 
+###Sobre Escritura de Métodos
+
+Cada vez que se tiene una clase que hereda un método de una superclase, se tiene la oportunidad de sobreescribir el método (a menos que dicho método esté marcado como final). El beneficio clave al sobreescribir un método heredado es la habilidad de definir un comportamiento específico para los objetos de la subclase.Veamos un ejemplo de la sobreescritura de un método heredado:
+
+```java
+public class Animal {
+
+public void comer(){
+System.out.println("Animal comiendo...");
+}
+}
+
+```
+
+```java
+class Caballo extends Animal{
+public void comer(){
+System.out.println("Caballo comiendo...");
+}
+}
+```
+Al momento de que Caballo hereda de la clase Animal obtiene el método comer() definido en Animal, sin embargo, se desea especificar un poco más el comportamiento de Caballo al momento de llamar a comer(), por lo tanto se define un método con el mismo nombre dentro de la clase Caballo. Debido a que ambos métodos tienen el mismo nombre, para saber qué método se invocará en tiempo de ejecución es necesario saber a qué objeto se está refiriendo. P. ej.:
+
+```java
+public static void main(String... args){
+Animal a = new Animal();
+Caballo c = new Caballo();
+a.comer();
+c.comer();
+}
+```
+
+Al ejecutar el código anterior obtenemos lo siguiente:
+
+> Animal comiendo...
+> Caballo comiendo...
+
+Ahora en su versión polimórfica:
+
+```java
+public static void main(String... args){
+Animal a = new Caballo();
+Caballo c = new Caballo();
+a.comer();
+c.comer();
+}
+```
+
+Obtenemos lo siguiente:
+
+> Caballo comiendo...
+> Caballo comiendo...
+
+En la primera ejecución del método tenemos una referencia a un Animal pero el objeto es un Caballo, por lo tanto, el método invocado es la versión definida en la clase Caballo. Es importante mencionar que al momento de invocar un método sobre una referencia Animal en un objeto Caballo solamente se podrá ejecutar el métodos si la clase Animal lo define, p. ej.:
+
+```java
+class Animal {
+
+public void comer(){
+System.out.println("Animal comiendo...");
+}
+}
+```
+
+```java
+class Caballo extends Animal{
+public void comer(){
+System.out.println("Caballo comiendo...");
+}
+public void relinchar(){
+System.out.println("Caballo relinchando...");
+}
+}
+```
+
+```java
+class ProbarMetodos{
+
+public static void main(String... args){
+Animal a = new Caballo();
+Caballo c = new Caballo();
+a.comer();
+c.comer();
+a.relinchar(); //error!
+}
+}
+```
+
+Aún cuando la clase Caballo define un método llamado relinchar(), la clase Animal no sabe que dicho método existe, por lo tanto, el compilador arrojará un error cuando se intente invocar al método relinchar() desde una referencia Animal, no importa que el objeto Caballo sí lo tenga.
+
+###Reglas para sobreescribir un método
+
+
+Las reglas básicas para la sobreescritura de métodos son las siguientes:
+
+* + La lista de argumentos del método debe ser exactamente la misma.
+* + El tipo de retorno debe de ser el mismo o un subtipo del tipo de retorno declarado originalmente.
+* + El nivel de acceso no debe de ser más restrictivo.
+* + El nivel de acceso puede ser menos restrictivo.
+* + Los métodos de instancia pueden ser sobreescritos solamente si han sido heredados por la subclase.
+* + Los métodos sobreescritos pueden arrojar cualquier excepción no verificada(de tiempo de ejecución) por el compilador.
+* + Los métodos sobreescritos NO pueden arrojar excepciones verificadas por el compilador.
+* + No se puede sobreescibir un método marcado como final.
+* + No se puede sobreescibir un método marcado como estático (static).
+* + Si un método no puede ser heredado, no puede ser sobreescrito.
+
+Invocar la versión de la superclase de un método sobreescrito::
+
+En algunas ocasiones necesitamos invocar al método escrito en la superclase en lugar de la versión que hemos sobreescrito, para ello se utiliza la palabra super seguida de un punto(.) y posteriormente el nombre del método a invocar, p. ej.:
+
+```java
+class Caballo extends Animal{
+public void comer(){
+super.comer();
+}
+}
+```
+
+
+##Sobrecarga de constructores
+
+Una clase puede definir varios constructores para permitir inicializar un objeto con más o menos atributos.
+Podríamos tener un constructor sin argumentos para crear un objeto con unos atributos por defecto y varios constructores con argumentos dependiendo de a qué atributos queramos dar valor.
+
+```java
+public class Tecnico{
+ public static final double SALARIO_BASE = 600;
+ private String nombre;
+ private int departamento;
+ private float sueldo;
+ 
+public Tecnico(){   //Constructor sin parámetros.
+ nombre = "";
+ departamento = 0;
+ sueldo = SALARIO_BASE;
+ }
+ 
+public Tecnico(String nombre, int departamento, float sueldo){   //Constructor con todos los parámetros.
+ this.nombre = nombre;
+ this.departamento = departamento;
+ this.sueldo = sueldo;
+ }
+ 
+public Tecnico(String nombre, float sueldo){   //Constructor con tres parámetros, que utiliza this().
+ this(nombre, 0, sueldo);
+ }
+ 
+}
+```
+
+El primer constructor sin parámetros inicializa todos los atributos con valores por defecto para nombre, departamento y sueldo.
+
+El segundo constructor tiene parámetros para cada atributo de Tecnico.
+El tercer constructor tiene dos parámetros, nombre y sueldo. La referencia this se utiliza como forma de envío de llamada a otro constructor (siempre dentro de la misma clase), en este caso el segundo constructor.
+
+Es decir en esta llamada:
+
+Tecnico t3 = new Tecnico (“Jose Luis”, 1300.50f);
+Estaremos invocando al constructor con tres parámetros así:  Tecnico(“Jose Luis”, 0, 1300.50f)
+
+Los constructores no se heredan
+
+Aunque las subclases heredan todos los métodos y variables de sus superclases, no heredan sus constructores.
+
+Las clases sólo pueden obtener un constructor de dos formas: debe escribirlo el programador o, si éste no lo escribe, debe usar el constructor predeterminado. Siempre se llama al constructor del nivel superior además de llamar al constructor subordinado.
+
+Llamada a constructores de nivel superior
+
+Puede llamar a un determinado constructor de una superclase como parte de la inicialización de una subclase utilizando la palabra clave super en la primera línea del constructor de la subclase. Es preciso suministrar los argumentos adecuados a super().
+
+Cuando no hay ninguna llamada a super con argumentos, se llama implícitamente al constructor de la superclase que tenga cero argumentos. Si en la superclase no hubiera un constructor sin argumentos se produciría un error de compilación.
+
+La llamada super() puede adoptar cualquier cantidad de argumentos adecuados para los distintos constructores disponibles en la superclase, pero debe ser la primera sentencia del constructor.
+
+:notebook: *Toma Nota*
+
+* Si se utilizan, es preciso que super o this sean la primera línea del constructor.
+* Si un constructor no contiene ninguna llamada a super(…) ni a this(…), el compilador introduce una llamada al constructor de la superclase sin argumentos.
+* Otros constructores pueden llamar también a super(…) o this(…), con lo que iríamos encadenando llamadas a constructores. Al final el constructor de la clase de nivel superior se ejecutará antes que ningún otro constructor subordinado.
+* Un constructor nunca puede tener ambas llamadas super(…) y this(…).
