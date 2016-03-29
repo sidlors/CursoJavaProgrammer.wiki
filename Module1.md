@@ -10,13 +10,16 @@ Los modificadores de acceso permiten dar un nivel de seguridad mayor a nuestras 
 
 Es muy posible que nuestras aplicaciones vayan a ser usadas por otros programadores o usuarios con cierto nivel de experiencia; haciendo uso de los modificadores de acceso podremos asegurarnos de que un valor no será modificado incorrectamente por parte de otro programador o usuario. Generalmente el acceso a los atributos se consigue por medio de los métodos get y set, pues es estrictamente necesario que los atributos de una clase sean privados.
 
-Nota: Siempre se recomienda que los atributos de una clase sean privados y por tanto cada atributo debe tener sus propios métodos get y set para obtener y establecer respectivamente el valor del atributo.
+:notebook: *Toma Nota*
+> Siempre se recomienda que los atributos de una clase sean privados y por tanto cada atributo debe tener sus propios métodos get y set para obtener y establecer respectivamente el valor del atributo.
 
-Nota 2: Siempre que se use una clase de otro paquete, se debe importar usando import. Cuando dos clases se encuentran en el mismo paquete no es necesario hacer el import pero esto no significa que se pueda acceder a sus componentes directamente.
+:notebook: *Toma Nota*
+> Siempre que se use una clase de otro paquete, se debe importar usando import. Cuando dos clases se encuentran en el mismo paquete no es necesario hacer el import pero esto no significa que se pueda acceder a sus componentes directamente.
 
 Veamos un poco en detalle cada uno de los modificadores de acceso
 
-Modificador de acceso private
+###Modificador de acceso private
+
 El modificador private en Java es el más restrictivo de todos, básicamente cualquier elemento de una clase que sea privado puede ser accedido únicamente por la misma clase por nada más. Es decir, si por ejemplo, un atributo es privado solo puede ser accedido por lo métodos o constructores de la misma clase. Ninguna otra clase sin importar la relación que tengan podrá tener acceso a ellos.
 
 	
@@ -174,7 +177,8 @@ A continuación y ya para finalizar, pondré una pequeña tabla que resume el fu
 
 |Scope/Lugar|Misma clase|Mismo Paquete|Subclase|Otro paquete|
 |---|---|---|---|---|
-|private| Si  |No   |No   |No   |No|
-|default| Si  |Si   |No   |No   |Si|
-|protected|Si |Si |Si/No  |No   |Si|
-|public   |Si   |Si   |Si   |Si   |Si|
+|private| Si  |No   |No   |No |No|
+|default| Si  |Si   |No   |No |Si|
+|protected|Si |Si   |Si/No|No |Si|
+|public   |Si |Si   |Si   |Si |Si|
+
