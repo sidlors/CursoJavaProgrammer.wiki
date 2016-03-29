@@ -1,5 +1,6 @@
-#Modulo 1
+##Modulo1
 
+###Modificadores de Acceso
 
 Los modificadores de acceso nos introducen al concepto de encapsulamiento. El encapsulamiento busca de alguna forma controlar el acceso a los datos que conforman un objeto o instancia, de este modo podríamos decir que una clase y por ende sus objetos que hacen uso de modificadores de acceso (especialmente privados) son objetos encapsulados.
 
