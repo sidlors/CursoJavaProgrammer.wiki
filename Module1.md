@@ -297,7 +297,140 @@ super.comer();
 ```
 
 
-##Sobrecarga de constructores
+##Sobrecarga de Métodos
+
+> Si dos o más métodos tienen el mismo nombre, pero diferente argumento entonces se llama sobrecarga de métodos. 
+
+¿Por qué hariamos eso (el mismo nombre pero el argumento diferente)? 
+
+Vamos a tomar un ejemplo. Que desea imprimir sueldo del empleado y en ocasiones compañía da bonificación a sus empleados otras veces no lo hace.
+
+Por lo que si la empresa no dan bono entonces podemos utilizar el método *printSalary(int salario)* y si se da el bono entonces podemos utilizar *printSalary(int salario, bonos int)* por lo que ambos métodos están haciendo misma operacion pero sus entradas son diferentes por lo que aumentará la legibilidad de programas; de no ser asi  se convertirá en código difícil de entender.
+
+```java
+public class Employee{  
+      
+    public void printSalary(int salary)  
+    {  
+        System.out.println("Salary without bonus : "+salary);  
+          
+    }  
+      
+    public void printSalary(int salary,double bonus)  
+    {  
+        System.out.println("Salary with bonus : "+(salary+bonus));  
+          
+    }  
+    public static void main(String args[])  
+    {  
+          
+        Employee e1=new Employee();  
+        // if no bonus provided, we can use this method  
+        e1.printSalary(20000);  
+        System.out.println("**********************");  
+        // If bonus provided we can pass to overloaded method and add to salary  
+        e1.printSalary(20000, 10000);  
+    }  
+}  
+```
+
+###Reglas de la sobrecarga de métodos
+
+**Número de argumentos:** método sobrecargado puede tener un número diferente de argumentos 
+
+**Tipo de Datos Diferentes:** métodos con diferentes tipos de datos de argumento
+
+**Tipo de retorno:** se puede cambiar el retorno del método
+
+**Cambiado Orden de argumentos:** Si cambia la secuencia de argumentos entonces también es válida la sobrecarga método siempre que disponga de argumentos diferentes tipos de datos.
+
+:notebook: 
+Por lo que puede sobrecargar método que utiliza tres maneras:
+
+1. Al cambiar el número de argumentos
+```java
+
+public class Employee{  
+      
+    public void printSalary(int salary)  
+    {  
+        System.out.println("Salary without bonus : "+salary);  
+          
+    }  
+      
+    public void printSalary(int salary,double bonus)  
+    {  
+        System.out.println("Salary with bonus : "+(salary+bonus));  
+          
+    }  
+  
+  public void printSalary(double salary)    {  
+        System.out.println("Salary without bonus : "+salary);  
+          
+    }  
+  
+    public static void main(String args[])  
+  
+    {  
+          
+         Employee e1=new Employee();  
+        // if no bonus provided, we can use this method  
+        //will call printSalary(int)  
+        e1.printSalary(20000);  
+        Employee e2=new Employee();  
+        // will call printSalary(double)  
+        e2.printSalary(30000.5);  
+        System.out.println("**********************");  
+        // If bonus provided we can pass to overloaded method and add to salary  
+        e1.printSalary(20000, 10000);  
+    }  
+}  
+```
+
+1. Al cambiar el tipo de datos de los argumentos
+```java
+package org.arpit.java2blog;  
+  
+public class Employee{  
+      
+    public void printSalary(int salary)  
+    {  
+        System.out.println("Salary without bonus : "+salary);  
+          
+    }  
+      
+    public void printSalary(int salary,double bonus)  
+    {  
+        System.out.println("Salary with bonus : "+(salary+bonus));  
+          
+    }   
+ public void printSalary(double bonus,int salary)  
+    {  
+        System.out.println("Salary with bonus : "+(salary+bonus));  
+          
+    }  
+  
+  
+    public static void main(String args[])  
+    {  
+          
+        Employee e1=new Employee();  
+        // if no bonus provided, we can use this method  
+        e1.printSalary(20000);  
+        System.out.println("**********************");  
+        // If bonus provided we can pass to overloaded method and add to salary  
+        e1.printSalary(20000, 10000);<  
+      // Changing sequence   
+        e1.printSalary(2000.5, 20000);   
+    }   
+}  
+
+```
+1. Al cambiar secuencia de argumentos si son de diferentes tipos
+
+
+
+###SobreCarga de Constructores
 
 Una clase puede definir varios constructores para permitir inicializar un objeto con más o menos atributos.
 Podríamos tener un constructor sin argumentos para crear un objeto con unos atributos por defecto y varios constructores con argumentos dependiendo de a qué atributos queramos dar valor.
