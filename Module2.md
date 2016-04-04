@@ -104,3 +104,94 @@ Number of country object created: 2
 Dummy counter not a static variable 1  
 ****************************************  
 ```
+
+En el ejemplo anterior, tenemos una variable estática denominada "countryCounter" así que cuando estamos creando un nuevo objeto, su valor se incrementa en 1 como variable de counterCounter está siendo compartida por todos los objetos de campo y tenemos variable de instancia denominada "dummyCounter" lo que cada vez se crea ningún nuevo objeto, su valor se inicializa a 0 de nuevo.
+
+![](http://4.bp.blogspot.com/-tIYkHzQkx0g/UqQna05pqvI/AAAAAAAACXc/ajS5z3gX15M/s1600/static_3.jpg)
+
+Static Method:
+
+If any method is declared as static.It is known as static method.
+```java
+ public static void printCountryCounter()  
+    {  
+        System.out.println("Number of country object created: "+countryCounter);  
+    }  
+```
+
+Some points about static methods are:
+ Static method belongs to a class not to object.
+ Static method can be invoked directly using a className.Although It can be invoked using objectName also
+Generally static method are used for getting static fields.
+You can access static methods through java instance methods.
+You can not access non static method or instance variable in static methods.
+A static method can not refer to this or super keyword.
+
+Example:
+
+We will create above example and will use one static method printCountryCounter for printing countryCounter variable.
+Country.java
+
+```java
+package org.arpit.java2blog;  
+/* 
+ * @author:Arpit Mandliya 
+ */  
+public class Country {  
+  
+    String name;  
+    static int countryCounter;  
+    int dummyCounter;  
+    Country(String name)  
+    {  
+        this.name=name;  
+        countryCounter++;  
+         
+        dummyCounter++;  
+    }  
+      
+  
+    public static void main(String[] args)  
+    {  
+        Country india=new Country("India");  
+         
+        System.out.println("****************************************");  
+        System.out.println("Country Name: "+india.getName());  
+        printCountryCounter();  
+        System.out.println("Dummy counter not a static variable: "+india.dummyCounter);  
+        System.out.println("****************************************");  
+        Country france=new Country("France");  
+        System.out.println("Country Name: "+france.getName());  
+        printCountryCounter();  
+        System.out.println("Dummy counter not a static variable: "+france.dummyCounter);  
+        System.out.println("****************************************");  
+    }  
+  
+    public String getName() {  
+        return name;  
+    }  
+  
+    public void setName(String name) {  
+        this.name = name;  
+    }  
+      
+    public static void printCountryCounter()  
+    {  
+        System.out.println("Number of country object created: "+countryCounter);  
+    }  
+}  
+```
+Output:
+When you run above program,you will get following results:  
+
+```
+****************************************  
+Country Name: India  
+Number of country object created: 1  
+Dummy counter not a static variable 1  
+****************************************  
+Country Name: France  
+Number of country object created: 2  
+Dummy counter not a static variable 1  
+****************************************  
+```
